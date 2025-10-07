@@ -3,16 +3,16 @@ It is built on top of Keras/TensorFlow and works with OpenCV to process faces.
 
 The FER model recognizes 7 emotions:
 
-1.angry
+1.angry😡
 
-2.disgust
+2.disgust🤮
 
-3.fear
+3.fear😥
 
-4.happy
+4.happy😁
 
-5.sad
+5.sad😔
 
-6.surprise
+6.surprise😯
 
-7.neutral
+7.neutral🙂
