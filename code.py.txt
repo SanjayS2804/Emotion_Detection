@@ -1,0 +1,48 @@
+
+!pip install opencv-python-headless tensorflow keras fer matplotlib
+
+import cv2
+from fer import FER
+from matplotlib import pyplot as plt
+from google.colab import files
+import numpy as np
+
+detector = FER(mtcnn=True)
+
+
+print("Upload all your images at once (hold Ctrl or Shift to select multiple files):")
+uploaded = files.upload()
+
+
+for filename in uploaded.keys():
+    print(f"\nProcessing image: {filename}")
+
+
+    img = cv2.imread(filename)
+    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    img_rgb = cv2.resize(img_rgb, (800, 600))
+
+
+    results = detector.detect_emotions(img_rgb)
+
+
+    for result in results:
+        (x, y, w, h) = result["box"]
+        emotion, score = max(result["emotions"].items(), key=lambda item: item[1])
+
+
+        cv2.rectangle(img_rgb, (x, y), (x+w, y+h), (0, 255, 0), 2)
+
+        label = f"{emotion} ({score:.2f})"
+        font_scale = 0.6
+        thickness = 1
+        (text_w, text_h), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, font_scale, thickness)
+        cv2.rectangle(img_rgb, (x, y - text_h - 5), (x + text_w, y), (0, 255, 0), -1)
+        cv2.putText(img_rgb, label, (x, y - 5), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (0, 0, 0), thickness)
+
+    plt.figure(figsize=(12,8))
+    plt.imshow(img_rgb)
+    plt.axis('off')
+    plt.title(f"Emotion Detected")
+    plt.show()
+
